@@ -125,6 +125,14 @@ done
 
 Chaque nouveau service du projet demandera la même commande pour son nom.
 
+**Domaine nu (`<zone>` sans sous-domaine), si une application y est servie.** Le joker ne le couvre pas. Le tunnel le route vers Traefik ; il reste à créer son enregistrement, une seule fois et pour un seul projet de la zone :
+
+```bash
+cloudflared tunnel route dns $CLUSTER $ZONE
+```
+
+Si un enregistrement `@` existe déjà (ancien site, importé d'OVH), supprime-le d'abord : la commande refuse d'écraser un enregistrement existant. L'application déclare ensuite `$ZONE` comme nom dans ses valeurs (`host` pour un service Helmfile).
+
 > **Vérifier** · `dig +short whoami$SUFFIX.$ZONE` renvoie des IP Cloudflare (`104.x` ou `172.67.x`), jamais celle du serveur. Dans le navigateur, une **erreur 1033** s'affiche tant que le cluster n'est pas déployé : c'est attendu.
 {.is-success}
 

@@ -13,7 +13,7 @@ Alertmanager envoie les alertes de Prometheus dans un salon Discord. Le titre in
 | Préfixe | Namespaces | Exemple |
 | --- | --- | --- |
 | 🔴 PROD | se terminant par `-prod` | 🔴 PROD · k3s-test · KubePodCrashLooping |
-| 🟡 TEST | les autres namespaces applicatifs | 🟡 TEST · k3s-test · KubeDeploymentReplicasMismatch |
+| 🟡 DEV | les autres namespaces applicatifs | 🟡 DEV · k3s-test · KubeDeploymentReplicasMismatch |
 | ⚙️ INFRA | nœud et plateforme (`monitoring`, `cloudflared`, `kube-system`…) | ⚙️ INFRA · k3s-test · MemoireNoeudSaturee |
 
 Seules les alertes `warning` et `critical` partent, regroupées par nom et namespace, avec un message « ✅ Résolu » à la fin. Les titres et le cadre sont en français ; le texte des règles fournies par kube-prometheus-stack reste en anglais. Quatre règles sont ajoutées, en français : tunnel sans connecteur, PostgreSQL arrêté ou sans métriques, connexions PostgreSQL au-delà de 80 %, mémoire du nœud au-delà de 90 %. Gabarits et règles : `helmfile/values/alerting.yaml`.
@@ -84,7 +84,7 @@ done
 kill %1
 ```
 
-> **Vérifier** · En moins d'une minute, le salon reçoit trois messages, 🔴 PROD, 🟡 TEST et ⚙️ INFRA · AlerteDeTest. Une alerte injectée à la main ne porte pas le nom du cluster : seules celles de Prometheus l'ont. Environ 5 minutes plus tard arrivent les trois messages « ✅ Résolu ».
+> **Vérifier** · En moins d'une minute, le salon reçoit trois messages, 🔴 PROD, 🟡 DEV et ⚙️ INFRA · AlerteDeTest. Une alerte injectée à la main ne porte pas le nom du cluster : seules celles de Prometheus l'ont. Environ 5 minutes plus tard arrivent les trois messages « ✅ Résolu ».
 >
 > Rien n'arrive : `kubectl -n monitoring logs alertmanager-monitoring-kube-prometheus-alertmanager-0 -c alertmanager | grep -i discord` montre l'erreur. La cause la plus courante est une URL de webhook incomplète dans les secrets.
 {.is-success}
